@@ -14,7 +14,8 @@ def replace_chunk(content: str, marker: str, chunk: str) -> str:
     )
     replacement = f"<!-- {marker} starts -->\n{chunk}\n<!-- {marker} ends -->"
     
-    return pattern.sub(replacement, content)
+    # A function, so that backslashes in the text are not read as escapes.
+    return pattern.sub(lambda _: replacement, content)
 def fetch_blog_posts(limit: int = 3) -> list[dict[str, Any]]:
     """Fetch latest blog posts from the philosolog.com API."""
     url = f"https://philosolog.com/api/posts?limit={limit}"
